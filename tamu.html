@@ -194,6 +194,173 @@ footer{max-width:820px;margin:0 auto;color:#77839a}footer b{color:#173b8c}
 @media(max-width:390px){.row{grid-template-columns:1fr}.steps{grid-template-columns:1fr}.step{font-size:11px}.step-line{display:none}.doc-add{grid-template-columns:1fr}.btn.small{width:100%}}
 @media print{body{background:#fff}header,footer,#cardForm,.toast{display:none!important}main{max-width:none;margin:0;padding:0}.card{box-shadow:none;border:0;padding:8mm;border-radius:0}.receipt-actions{display:none!important}.receipt-print{display:block}.ticket{border:1px solid #777}}
 
+
+/* FINAL PENYESUAIAN TAMPILAN: tata letak sederhana, rapi, dan proporsional */
+:root{
+  --navy:#102b55;
+  --blue:#1c3f72;
+  --blue2:#2b5688;
+  --gold:#d9a51b;
+  --ink:#202b3a;
+  --mut:#657184;
+  --line:#d8dee8;
+  --bg:#f2f4f7;
+}
+html,body{height:auto;min-height:100%}
+body{
+  min-height:100vh;
+  background:var(--bg);
+  color:var(--ink);
+  font-family:Arial,"Segoe UI",sans-serif;
+}
+header{
+  position:relative;
+  padding:12px 20px 15px;
+  background:var(--navy);
+  overflow:hidden;
+}
+header:before{display:none}
+header:after{height:4px;background:var(--gold)}
+.brand{
+  width:100%;max-width:940px;margin:0 auto;
+  min-height:52px;gap:13px;
+}
+.seal{
+  width:50px;height:50px;flex:0 0 50px;
+  padding:4px;border-radius:7px;
+  background:#fff;border:1px solid #e5c45e;box-shadow:none;
+}
+.seal img{display:block;width:100%;height:100%;object-fit:contain}
+.b1{font-size:18px;letter-spacing:1.2px;font-weight:800}
+.b2{font-size:11px;letter-spacing:.55px;margin-top:4px;opacity:.9}
+main{
+  width:100%;max-width:980px;
+  margin:24px auto 30px;
+  padding:0 22px 18px;
+  flex:1;
+}
+.card{
+  border:1px solid #dfe4eb;
+  border-radius:8px;
+  padding:30px 38px;
+  background:#fff;
+  box-shadow:0 2px 9px rgba(23,39,63,.07);
+}
+.form-intro{display:block;margin:0 0 16px}
+.form-intro-icon{display:none}
+.form-kicker{
+  margin:0 0 7px;color:#8b6910;
+  font-size:11px;font-weight:700;letter-spacing:.75px;
+}
+h1{font-size:24px;line-height:1.25;letter-spacing:0;color:var(--navy);font-weight:700}
+h2{color:var(--ok)}
+.sub{margin:8px 0 0;font-size:14px;line-height:1.6;color:#5d6878}
+.steps{
+  display:grid;grid-template-columns:repeat(3,minmax(0,1fr));
+  gap:10px;margin:20px 0 22px;
+}
+.step{
+  min-width:0;display:flex;align-items:center;gap:9px;
+  padding:10px 12px;border:1px solid #dfe4eb;border-radius:6px;
+  background:#f8f9fb;color:#596577;font-size:12px;font-weight:600;
+}
+.step-line{display:none}
+.step i{
+  width:26px;height:26px;flex:0 0 26px;border-radius:50%;
+  display:grid;place-items:center;background:#e8edf3;color:#334b6a;
+  font-style:normal;font-size:12px;font-weight:700;
+}
+.step.on{background:#f0f4fa;border-color:#aebdd0;color:var(--navy)}
+.step.on i{background:var(--navy);color:#fff}
+.sec{
+  margin:22px 0 9px;padding:8px 10px;
+  border-left:3px solid var(--gold);border-radius:0;
+  background:#f1f3f6;color:var(--navy);
+  font-size:11px;letter-spacing:.65px;font-weight:700;
+}
+.sec:after{display:none}
+.row{gap:14px}
+label{margin:12px 0 6px;font-size:13px;font-weight:700;color:#293548}
+input,select,textarea{
+  min-height:43px;padding:10px 12px;
+  border:1px solid #cbd3df;border-radius:6px;
+  background:#fff;color:var(--ink);font-size:15px;
+  box-shadow:none;transition:border-color .15s,box-shadow .15s;
+}
+input:hover,select:hover,textarea:hover{border-color:#9aa9bd}
+input:focus,select:focus,textarea:focus{
+  border-color:var(--blue2);background:#fff;
+  outline:0;box-shadow:0 0 0 2px rgba(43,86,136,.13);
+}
+textarea{min-height:76px}
+.hint{font-size:12px;line-height:1.5;color:#697588}
+.box-hilang,.box-umum{
+  margin-top:12px;padding:14px 15px 16px;
+  border:1px solid #dce2ea;border-radius:7px;background:#f8f9fb;
+}
+.doc-item{border:1px solid #dce2ea;border-radius:6px;box-shadow:none}
+.upload-wrap{
+  margin-top:16px;padding:14px;
+  border:1px dashed #aeb8c7;border-radius:7px;background:#f8f9fb;
+}
+input[type=file]{min-height:42px;padding:9px;background:#fff;font-size:13px}
+.consent{
+  border:1px solid #dce2ea;border-radius:6px;
+  background:#f8f9fb;color:#465264;
+}
+.form-note{border-radius:6px;box-shadow:none}
+.msg:not(:empty){border-radius:6px}
+.btn{
+  margin-top:16px;padding:13px 16px;border:1px solid #102b55;
+  border-radius:6px;background:#17375f;box-shadow:none;
+  font-size:15px;font-weight:700;letter-spacing:0;
+}
+.btn:hover{background:#102b55;box-shadow:none}
+.btn.ghost{border:1px solid #b9c5d5;border-radius:6px;background:#fff;color:#17375f;box-shadow:none}
+.btn.ghost:hover{background:#f2f5f9}
+.ticket{border-radius:7px;background:#f5f7fa;border:1px dashed #aeb8c7}
+.nomor{color:var(--navy)}
+.langkah{border-radius:7px;box-shadow:none}
+footer{max-width:940px;padding:10px 18px 22px;color:#697588}
+footer b{color:var(--navy)}
+.toast{border-radius:6px;box-shadow:0 3px 12px rgba(0,0,0,.15)}
+@media(max-width:700px){
+  header{padding:10px 14px 13px}
+  .brand{gap:10px;min-height:46px}
+  .seal{width:44px;height:44px;flex-basis:44px;border-radius:6px}
+  .b1{font-size:16px;letter-spacing:.8px}
+  .b2{font-size:10px;letter-spacing:.2px}
+  main{max-width:100%;margin:14px auto 22px;padding:0 12px 12px}
+  .card{padding:22px 18px;border-radius:7px}
+  .form-intro{margin-bottom:14px}
+  h1{font-size:21px}
+  .sub{font-size:13.5px}
+  .steps{gap:7px;margin:17px 0 20px}
+  .step{flex-direction:column;justify-content:center;gap:6px;min-height:76px;padding:9px 5px;text-align:center;font-size:11px;line-height:1.3}
+  .row{grid-template-columns:1fr 1fr;gap:10px}
+}
+@media(max-width:420px){
+  .b1{font-size:14px;letter-spacing:.5px}
+  .b2{font-size:9px}
+  .card{padding:19px 14px}
+  .row{grid-template-columns:1fr}
+  .steps{gap:5px}
+  .step{font-size:10px;min-height:72px}
+}
+@media(max-width:340px){
+  .steps{grid-template-columns:1fr}
+  .step{min-height:0;flex-direction:row;justify-content:flex-start;text-align:left;padding:8px 10px}
+}
+@media print{
+  body{background:#fff}
+  header,footer,#cardForm,.toast{display:none!important}
+  main{max-width:none;margin:0;padding:0}
+  .card{box-shadow:none;border:0;padding:8mm;border-radius:0}
+  .receipt-actions{display:none!important}
+  .receipt-print{display:block}
+  .ticket{border:1px solid #777}
+}
+
 </style>
 </head>
 <body>
@@ -210,13 +377,11 @@ footer{max-width:820px;margin:0 auto;color:#77839a}footer b{color:#173b8c}
 
 <main>
   <div class="card" id="cardForm">
-    <div class="form-intro"><div class="form-intro-icon" aria-hidden="true">✦</div><div><div class="form-kicker">Layanan KSPKT · Polsek Jatirogo</div><h1>Pengajuan Layanan Online</h1><p class="sub">Isi laporan dari rumah tanpa perlu datang hanya untuk mengisi formulir. Petugas akan memeriksa data dan berkas Anda. Setelah pengajuan dinyatakan siap, datang ke SPKT Polsek Jatirogo untuk verifikasi dokumen asli dan pengambilan surat.</p></div></div>
+    <div class="form-intro"><div><div class="form-kicker">LAYANAN KSPKT · POLSEK JATIROGO</div><h1>Pengajuan Layanan Online</h1><p class="sub">Isi laporan dari rumah tanpa perlu datang hanya untuk mengisi formulir. Petugas akan memeriksa data dan berkas Anda. Setelah pengajuan dinyatakan siap, datang ke SPKT Polsek Jatirogo untuk verifikasi dokumen asli dan pengambilan surat.</p></div></div>
 
     <div class="steps" aria-hidden="true">
       <div class="step on"><i>1</i><span>Isi dari rumah</span></div>
-      <div class="step-line"></div>
       <div class="step"><i>2</i><span>Verifikasi petugas</span></div>
-      <div class="step-line"></div>
       <div class="step"><i>3</i><span>Ambil di Polsek</span></div>
     </div>
 
