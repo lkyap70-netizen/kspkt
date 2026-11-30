@@ -19,7 +19,7 @@ button.o{background:#fff;color:#1d3a8a;border:1px solid #1d3a8a}
 hr{border:0;border-top:1px solid #ddd;margin:12px 0}
 .wrap{overflow-x:auto}
 /* ===== KERTAS F4 ===== */
-#kertas{background:#fff;width:215.9mm;min-height:330mm;padding:22mm 23mm 18mm 23mm;margin:0 auto;font-size:11pt;line-height:1.35;box-shadow:0 1px 6px #0003}
+#kertas{background:#fff;width:215.9mm;min-height:330.2mm;box-sizing:border-box;padding:22mm 23mm 18mm 23mm;margin:0 auto;font-size:11pt;line-height:1.35;box-shadow:0 1px 6px #0003}
 .kop{width:81.5mm;text-align:center;line-height:1.3}
 .kop .al{text-decoration:underline}
 .logo{position:relative;height:16mm}
@@ -225,8 +225,8 @@ button:hover{filter:brightness(1.12)}button:active{transform:translateY(2px)}
 #kertas.e2 .sp{height:98px}
 #kertas.e2 .sa{height:30mm}
 #kertas.e2 .mg{margin-top:20px}
-@page{size:8.5in 13in;margin:0}
-@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.nav,#varsip,.top,#vdash,#vrekap,#vuser,#vreg,#offbar,#devfoot{display:none!important}.app{display:block;padding:0;margin:0;gap:0}.wrap{overflow:visible;padding:0;margin:0}#kertas{box-shadow:none;margin:0;width:8.5in;max-width:8.5in;overflow:hidden;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
+@page{size:215.9mm 330.2mm;margin:0}
+@media print{body{background:#fff;-webkit-print-color-adjust:exact;print-color-adjust:exact}.panel,.nav,#varsip,.top,#vdash,#vrekap,#vuser,#vreg,#offbar,#devfoot{display:none!important}.app{display:block;padding:0;margin:0;gap:0}.wrap{overflow:visible;padding:0;margin:0}#kertas{box-sizing:border-box;box-shadow:none;margin:0;width:215.9mm;max-width:215.9mm;min-height:330.2mm;-webkit-print-color-adjust:exact;print-color-adjust:exact}}
 
 /* ===== LOGIN REFRESH: MODERN, RESPONSIF, TANPA MENGUBAH ALUR LOGIN ===== */
 #login{padding:clamp(14px,3vw,38px);background:radial-gradient(ellipse at 12% 8%,#23479c 0,transparent 34%),radial-gradient(ellipse at 88% 94%,#12327b 0,transparent 35%),linear-gradient(135deg,#06122f 0%,#0c2050 54%,#102b69 100%);isolation:isolate}
@@ -293,7 +293,7 @@ button:hover{filter:brightness(1.12)}button:active{transform:translateY(2px)}
 @media(prefers-reduced-motion:reduce){.login-shell{animation:none}}
 
 .sstb{position:absolute;left:50%;top:50%;width:29mm;height:auto;max-width:none;transform:translate(-105%,-55%);opacity:.92;mix-blend-mode:multiply;pointer-events:none}
-@media print{#kertas{min-height:0!important;height:auto!important;max-height:13in!important;padding-bottom:12mm!important;break-inside:avoid;page-break-inside:avoid}}
+@media print{#kertas:not(.mp){height:330.2mm!important;min-height:330.2mm!important;max-height:330.2mm!important;overflow:hidden!important;padding-bottom:12mm!important;break-inside:avoid;page-break-inside:avoid}#kertas.mp{height:auto!important;min-height:330.2mm!important;max-height:none!important;overflow:visible!important;padding-bottom:12mm!important;break-inside:auto;page-break-inside:auto}}
 .mg .sa{height:27mm!important}
 .mg .sa .kap{height:27mm!important;max-height:27mm!important;max-width:70mm!important;width:auto!important}
 .sstb{width:19mm!important;transform:translate(-120%,-50%)!important}
@@ -1160,8 +1160,8 @@ saveDB();refreshArsip();pushRec(rec.id);return rec}
 function fname(){return "SKTLK_"+($("urut").value||"0")+"-"+$("kode").value+"-"+new Date($("waktu").value||Date.now()).getFullYear()+"_"+$("nama").value.trim().toUpperCase().replace(/[^A-Z0-9]+/g,"_")+".pdf"}
 function makePDF(){render();var el=$("kertas");
 if(!window.html2pdf){alert("Pembuatan PDF otomatis butuh koneksi internet (pustaka PDF gagal dimuat). Alternatif: klik Cetak, lalu pilih 'Simpan sebagai PDF'.");return Promise.resolve(false)}
-fit(318);var mh=el.style.minHeight;el.style.minHeight="328mm";
-var mp=el.classList.contains("mp");return html2pdf().set({margin:mp?[8,0,10,0]:0,filename:fname(),image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0},pagebreak:{mode:["css","legacy"],avoid:[".sigw","li"]},jsPDF:{unit:"mm",format:[215.9,330],orientation:"portrait"}}).from(el).toPdf().get("pdf").then(function(pdf){pdf.save(fname());return pdf.output("datauristring")}).then(function(du){el.style.minHeight=mh;upPdf(du);return true},function(e){el.style.minHeight=mh;alert("Gagal membuat PDF: "+e);return false})}
+fit(318);var mh=el.style.minHeight;el.style.minHeight="330.2mm";
+var mp=el.classList.contains("mp");return html2pdf().set({margin:mp?[8,0,10,0]:0,filename:fname(),image:{type:"jpeg",quality:.98},html2canvas:{scale:2,useCORS:true,scrollX:0,scrollY:0},pagebreak:{mode:["css","legacy"],avoid:[".sigw","li"]},jsPDF:{unit:"mm",format:[215.9,330.2],orientation:"portrait"}}).from(el).toPdf().get("pdf").then(function(pdf){pdf.save(fname());return pdf.output("datauristring")}).then(function(du){el.style.minHeight=mh;upPdf(du);return true},function(e){el.style.minHeight=mh;alert("Gagal membuat PDF: "+e);return false})}
 function nextUrut(){var u=(+$("urut").value||1)+1;store("stpl_urut",String(Math.max(+store("stpl_urut")||1,u)))}
 function show(v){["dash","buat","arsip","rekap","reg","user"].forEach(function(k){$("v"+k).style.display=k===v?"":"none";$("t"+k).className=k===v?"on":""});if(v==="buat")fit();if(v==="arsip")refreshArsip();if(v==="dash")refreshDash();if(v==="rekap"){rkInit();renderRekap()}if(v==="user")userRender();if(v==="reg"){rgInit();renderReg()}if(v!=="buat")syncSoon();window.scrollTo(0,0)}
 $("tbuat").onclick=function(){show("buat")};$("tarsip").onclick=function(){show("arsip")};
