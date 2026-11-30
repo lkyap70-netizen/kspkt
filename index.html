@@ -1333,7 +1333,9 @@ $("qa").onkeydown=function(ev){if(ev.key==="Enter"||ev.key===" "){var t=ev.targe
 $("dnew").onclick=function(){$("baru").click();show("buat")};
 $("dars").onclick=function(){show("arsip")};
 
-var CFG={url:"",token:""};
+var CFG={url:'https://script.google.com/macros/s/AKfycbwwxMdrGUrUZtkAI3T06ZgA3eCTc-HBuvYkxZkLVqizSARFIWUL56aiA5tV8XsAj6F-/exec',token:""};
+// Migrasi alamat Apps Script lama ke deployment terbaru yang diberikan pengelola.
+(function(){try{var oldUrl='https://script.google.com/macros/s/AKfycbwt13mcHoHyee_O9wv1G2rVvxe4lpiY0fT2T07TWjmUZGLPjSu3DfLsN5aJm684b25G/exec';if(store('stpl_gurl')===oldUrl)store('stpl_gurl','https://script.google.com/macros/s/AKfycbwwxMdrGUrUZtkAI3T06ZgA3eCTc-HBuvYkxZkLVqizSARFIWUL56aiA5tV8XsAj6F-/exec')}catch(ignore){}})();
 function cfg(){return {url:(store("stpl_gurl")||CFG.url||"").trim(),token:(store("stpl_gtok")||CFG.token||"").trim()}}
 function setSy(c,t){var p=$("syncpill");p.className="sp0 "+c;p.textContent=c==="net"?"Offline":c==="off"?"Belum tersambung":c==="ok"?"Drive: "+t:c==="busy"?"Sinkron...":"Drive: gagal";$("syncst").textContent=t}
 var Q=Promise.resolve(),lastSync=0;
@@ -3456,7 +3458,7 @@ header.top .tabs button.on{background:linear-gradient(135deg,#fff,#e8efff)!impor
   function getCfgValue(key, alt) {
     try { return (localStorage.getItem(key) || alt || '').trim(); } catch (err) { return (alt || '').trim(); }
   }
-  function currentUrl() { return getCfgValue('stpl_gurl', ''); }
+  function currentUrl() { return getCfgValue('stpl_gurl', 'https://script.google.com/macros/s/AKfycbwwxMdrGUrUZtkAI3T06ZgA3eCTc-HBuvYkxZkLVqizSARFIWUL56aiA5tV8XsAj6F-/exec'); }
   function currentToken() { return getCfgValue('stpl_gtok', ''); }
   function updateDbStatus(message) {
     var u = currentUrl();
