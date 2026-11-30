@@ -298,6 +298,41 @@ button:hover{filter:brightness(1.12)}button:active{transform:translateY(2px)}
 .mg .sa .kap{height:27mm!important;max-height:27mm!important;max-width:70mm!important;width:auto!important}
 .sstb{width:19mm!important;transform:translate(-120%,-50%)!important}
 #vdash .dash-overview{grid-template-columns:1fr!important}
+
+/* Pengajuan Online KSPKT — panel verifikasi, berkas dan status pengambilan */
+#vtamu .tm-card-intro{display:flex;gap:12px;align-items:flex-start}
+#vtamu .tm-mark{width:42px;height:42px;flex:0 0 42px;border-radius:13px;display:grid;place-items:center;color:#173b8c;background:linear-gradient(145deg,#e7efff,#f8faff);border:1px solid #d8e3f7;font-size:20px}
+#vtamu .tm-stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:9px;margin:16px 0}
+#vtamu .tm-stat{padding:12px;border:1px solid #e1e8f4;border-radius:13px;background:linear-gradient(180deg,#fff,#f8faff);min-width:0}
+#vtamu .tm-stat b{display:block;font-size:23px;line-height:1.15;color:#142b58;font-variant-numeric:tabular-nums}
+#vtamu .tm-stat span{display:block;margin-top:4px;color:#68758e;font-size:11px;line-height:1.35}
+#vtamu .tm-link{padding:12px;border-radius:13px;background:#f7f9ff;border:1px solid #e2e9f6}
+#vtamu .tm-link a{background:#fff}
+#vtamu .tm-st.siap_diambil{background:#fff4d9;color:#805800}
+#vtamu .tm-st.selesai{background:#e3f6ea;color:#128a3d}
+#vtamu .tm-baru td{background:#fff8f7}
+#vtamu .tm-acts{min-width:220px}
+#vtamu .tm-acts button{border-radius:8px;border:1px solid #cbd7ed;background:#f7f9ff;color:#173b8c}
+#vtamu .tm-acts button[data-a="siap"]{background:#fff4d9;border-color:#f1dfa9;color:#805800}
+#vtamu .tm-acts button[data-a="selesai"]{background:#e9f7ef;border-color:#c9ebd5;color:#146c35}
+#vtamu .tm-acts button[data-a="wa"]{background:#e9f7ef;border-color:#bce5cc;color:#147b46}
+#vtamu .tm-detail{margin:12px 0 4px;padding:17px;border:1px solid #dce5f3;border-radius:15px;background:linear-gradient(180deg,#fbfcff,#f5f8fd);text-align:left}
+#vtamu .tm-detail-head{display:flex;justify-content:space-between;gap:12px;align-items:flex-start;margin-bottom:12px}
+#vtamu .tm-detail h4{margin:0;color:#163673;font-size:15px}
+#vtamu .tm-detail-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}
+#vtamu .tm-detail-item{padding:10px 11px;border:1px solid #e4eaf4;border-radius:10px;background:#fff;min-width:0}
+#vtamu .tm-detail-item small{display:block;color:#758198;font-size:10px;text-transform:uppercase;letter-spacing:.6px;font-weight:800;margin-bottom:4px}
+#vtamu .tm-detail-item div{font-size:12.5px;line-height:1.5;color:#25334c;overflow-wrap:anywhere;white-space:pre-wrap}
+#vtamu .tm-detail-wide{grid-column:1/-1}
+#vtamu .tm-docs,#vtamu .tm-files{margin-top:13px;padding-top:12px;border-top:1px solid #e2e8f2}
+#vtamu .tm-docs h5,#vtamu .tm-files h5{margin:0 0 8px;font-size:12px;color:#1a397c}
+#vtamu .tm-chip{display:inline-flex;align-items:center;gap:6px;margin:3px 5px 3px 0;padding:7px 9px;border:1px solid #dce5f3;border-radius:9px;background:#fff;font-size:11.5px;color:#31415e}
+#vtamu .tm-chip a{color:#17449c;text-decoration:none;font-weight:700}
+#vtamu .tm-detail-hint{font-size:11px;color:#7a8497;line-height:1.5;margin-top:8px}
+#vtamu .tm-process{font-size:11px;color:#6f7b91;line-height:1.5;margin-top:10px}
+#vtamu .tm-st.siap_diambil{font-weight:800}
+@media(max-width:760px){#vtamu .tm-stats{grid-template-columns:repeat(2,minmax(0,1fr))}#vtamu .tm-detail-grid{grid-template-columns:1fr}#vtamu .tm-detail-wide{grid-column:auto}#vtamu .tm-detail{padding:13px}#vtamu .tm-acts{min-width:180px}}
+
 </style>
 <style id="uiplus">
 /* ===== HEADER ===== */
@@ -647,7 +682,7 @@ header.top .tabs{order:3;flex:0 0 calc(100% + 48px);display:flex;flex-wrap:wrap;
 <button id="lcon" type="button" class="o" style="margin-top:8px">Sambungkan &amp; ambil akun</button></details>
 <div class="lsw" style="margin-top:14px">Dikembangkan oleh <b>MasLuki.id</b></div>
 </div></div></div>
-<header class="top"><div class="brand"><img id="hlogo" alt=""><div><div class="b1">POLSEK JATIROGO</div><div class="b2">POLRESTA TUBAN &middot; POLDA JAWA TIMUR</div></div></div><div class="hr"><span id="syncpill" class="sp0 off">Belum tersambung</span><span id="who" class="sp0"></span><button id="profileOpen" class="profilebtn" type="button">Profil Akun</button><button id="keluar" class="ub"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button></div><nav class="tabs"><button id="tdash"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Dashboard</button><button id="tbuat"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg>Buat Surat</button><button id="tarsip"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>Arsip <span class="badge" id="cnt">0</span></button><button id="trekap"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rekap</button><button id="treg"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/></svg>Register</button><button id="tuser" style="display:none"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Pengguna</button></nav></header>
+<header class="top"><div class="brand"><img id="hlogo" alt=""><div><div class="b1">POLSEK JATIROGO</div><div class="b2">POLRESTA TUBAN &middot; POLDA JAWA TIMUR</div></div></div><div class="hr"><span id="syncpill" class="sp0 off">Belum tersambung</span><span id="who" class="sp0"></span><button id="profileOpen" class="profilebtn" type="button">Profil Akun</button><button id="keluar" class="ub"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4"/><path d="M16 17l5-5-5-5M21 12H9"/></svg>Keluar</button></div><nav class="tabs"><button id="tdash"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M3 11l9-8 9 8"/><path d="M5 10v10h14V10"/><path d="M10 20v-6h4v6"/></svg>Dashboard</button><button id="tbuat"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M14 3H6a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V9z"/><path d="M14 3v6h6"/><path d="M12 12v6M9 15h6"/></svg>Buat Surat</button><button id="tarsip"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="4" width="18" height="5" rx="1"/><path d="M5 9v10a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V9"/><path d="M10 13h4"/></svg>Arsip <span class="badge" id="cnt">0</span></button><button id="trekap"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 20V10M10 20V4M16 20v-7M22 20H2"/></svg>Rekap</button><button id="treg"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 19V5a2 2 0 0 1 2-2h13v16H6a2 2 0 0 0-2 2 2 2 0 0 0 2 2h13"/></svg>Register</button><button id="tstat" type="button">Statistik</button><button id="tpiket" type="button">Jadwal Piket</button><button id="twa" type="button">Notifikasi WA</button><button id="tuser" style="display:none"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3.5"/><path d="M2.5 20a6.5 6.5 0 0 1 13 0"/><path d="M16 4.5a3.5 3.5 0 0 1 0 7M18 14a6.5 6.5 0 0 1 3.5 6"/></svg>Pengguna</button></nav></header>
 <div id="offbar"></div>
 <div id="vdash" class="dash">
 <div class="hero"><div class="hl"><p class="hgreet" id="hgreet"></p><h1>Sistem Administrasi KSPKT</h1><p id="hdate"></p><p>Sentra Pelayanan Kepolisian Terpadu &middot; Polsek Jatirogo, Polresta Tuban</p><p class="motto">Melindungi, Mengayomi, dan Melayani</p></div><div class="hbtn"><div class="ctile"><small>WAKTU SETEMPAT</small><p class="clock" id="hclock"></p></div><div class="hb2"><button id="dnew">+ Buat Surat Baru</button><button class="o2" id="dars">Buka Arsip</button></div></div></div>
@@ -740,7 +775,7 @@ header.top .tabs{order:3;flex:0 0 calc(100% + 48px);display:flex;flex-wrap:wrap;
 <div id="varsip" class="panel" style="display:none">
 <h2>Arsip Surat</h2>
 <div id="dupnote"></div>
-<div class="bar"><input id="q" placeholder="Cari nomor / nama / barang..."><button class="o" id="bak">Backup (JSON)</button><label style="display:inline;margin:0"><span class="o" style="padding:9px 14px;border:1px solid #1d3a8a;border-radius:6px;cursor:pointer;color:#1d3a8a;font-size:13px">Pulihkan</span><input type="file" id="rst" accept=".json" style="display:none"></label></div>
+<div class="bar"><input id="q" placeholder="Cari nomor / nama / NIK / barang / petugas..."><input id="aqfrom" type="date" aria-label="Dari tanggal" title="Dari tanggal"><input id="aqto" type="date" aria-label="Sampai tanggal" title="Sampai tanggal"><select id="aqkind" aria-label="Jenis kehilangan"><option value="">Semua jenis</option><option>KTP</option><option>KK</option><option>SIM</option><option>STNK</option><option>BPKB</option><option>ATM</option><option>Ijazah</option><option>Paspor</option><option>Lainnya</option></select><select id="aqofficer" aria-label="Petugas"><option value="">Semua petugas</option></select><button class="o" id="aqreset" type="button">Reset Filter</button><button class="o" id="bak">Backup (JSON)</button><label style="display:inline;margin:0"><span class="o" style="padding:9px 14px;border:1px solid #1d3a8a;border-radius:6px;cursor:pointer;color:#1d3a8a;font-size:13px">Pulihkan</span><input type="file" id="rst" accept=".json" style="display:none"></label></div>
 <div class="wrap"><table class="at"><thead><tr><th>Nomor Surat</th><th>Tanggal</th><th>Pelapor</th><th>Barang / surat</th><th>Operator</th><th>Cetak</th><th>PDF</th><th>Aksi</th></tr></thead><tbody id="ab"></tbody></table></div>
 <div style="font-size:11px;color:#777;margin-top:8px">Tanpa sinkronisasi, arsip hanya tersimpan di browser ini. Hubungkan ke Google Drive di bawah supaya sama di semua komputer, dan tetap lakukan Backup (JSON) sesekali.</div>
 <div class="sec" style="margin-top:20px">Sinkronisasi Google Drive</div>
@@ -762,6 +797,28 @@ header.top .tabs{order:3;flex:0 0 calc(100% + 48px);display:flex;flex-wrap:wrap;
 <div id="vuser" class="dash" style="display:none"><div class="card"><h3>Manajemen Pengguna</h3>
 <div class="wrap"><table class="at"><thead><tr><th>Nama</th><th>NRP (login)</th><th>Peran</th><th>Aksi</th></tr></thead><tbody id="ub"></tbody></table></div>
 <div style="font-size:11.5px;color:#777;margin-top:8px">Akun baru yang mendaftar otomatis berperan Operator. Admin dapat mengubah peran dan menghapus akun. Masuk hanya memakai NRP tanpa PIN.</div></div></div>
+<div id="vstat" class="dash" style="display:none">
+  <div class="card"><div class="feature-head"><div><h2>Statistik &amp; Grafik Pelayanan</h2><p class="muted">Ringkasan dihitung dari arsip surat yang tersedia pada aplikasi.</p></div><div><label for="styear">Tahun</label><select id="styear"></select></div></div><div id="stcards" class="stats"></div></div>
+  <div class="grid2"><div class="card"><h3>Tren Surat per Bulan</h3><div id="stmonth" class="feature-bars"></div></div><div class="card"><h3>Jenis Kehilangan Terbanyak</h3><div id="stkind"></div></div></div>
+  <div class="grid2"><div class="card"><h3>Aktivitas per Petugas</h3><div id="stofficer"></div></div><div class="card"><h3>Status Kelengkapan Dokumen</h3><div id="ststatus"></div></div></div>
+  <div class="card"><button id="strefresh" type="button">Perbarui Statistik</button><button class="o" id="stcsv" type="button">Ekspor Data Statistik (CSV)</button><p class="muted" id="stnote">Grafik mengikuti data arsip yang sudah tersinkron atau tersimpan di perangkat ini.</p></div>
+</div>
+<div id="vpiket" class="dash" style="display:none">
+  <div class="card"><div class="feature-head"><div><h2>Jadwal Piket Petugas</h2><p class="muted">Atur jadwal, pembagian shift, dan petugas yang bertugas.</p></div><div id="piketSync" class="pill">Lokal</div></div>
+    <div class="feature-form"><div><label for="pkdate">Tanggal</label><input type="date" id="pkdate"></div><div><label for="pkshift">Shift</label><select id="pkshift"><option>Pagi</option><option>Siang</option><option>Malam</option><option>24 Jam</option></select></div><div><label for="pkpetugas">Nama petugas (pisahkan koma)</label><input id="pkpetugas" placeholder="Nama petugas 1, Nama petugas 2"></div><div><label for="pknrp">NRP (opsional)</label><input id="pknrp" placeholder="NRP petugas"></div><div class="w2"><label for="pkcatatan">Keterangan</label><input id="pkcatatan" placeholder="Contoh: piket pelayanan / patroli"></div></div>
+    <div class="feature-actions"><button id="pksave" type="button">Simpan Jadwal</button><button class="o" id="pkcancel" type="button">Bersihkan Form</button><button class="o" id="pkprint" type="button">Cetak Jadwal</button><button class="o" id="pksync" type="button">Sinkronkan</button></div>
+    <div class="rrow" style="margin-top:14px"><div><label for="pkmonth">Tampilkan bulan</label><input type="month" id="pkmonth"></div><div><label for="pkq">Cari petugas / shift</label><input id="pkq" placeholder="Cari nama atau shift"></div></div>
+  </div>
+  <div class="card"><h3>Daftar Jadwal</h3><div class="wrap"><table class="at"><thead><tr><th>Tanggal</th><th>Hari</th><th>Shift</th><th>Petugas</th><th>NRP</th><th>Keterangan</th><th>Aksi</th></tr></thead><tbody id="pkbody"></tbody></table></div><p class="muted" id="pknote">Jadwal dapat disimpan di browser atau disinkronkan ke database Google Apps Script setelah Code.gs diperbarui.</p></div>
+</div>
+<div id="vwa" class="dash" style="display:none">
+  <div class="card"><h2>Notifikasi WhatsApp</h2><p class="muted">Siapkan pemberitahuan pelayanan dan buka WhatsApp dengan pesan yang sudah disusun. Petugas tetap menekan tombol Kirim di WhatsApp.</p>
+    <div class="feature-form"><div><label for="wanumber">Nomor WhatsApp tujuan</label><input id="wanumber" inputmode="tel" placeholder="Contoh: 62812xxxxxxxx"></div><div><label for="watemplate">Jenis pesan</label><select id="watemplate"><option value="baru">Surat baru diterbitkan</option><option value="rekap">Ringkasan pelayanan hari ini</option><option value="jadwal">Informasi jadwal piket</option></select></div></div>
+    <div class="feature-actions"><button id="wasave" type="button">Simpan Nomor</button><button class="o" id="warefresh" type="button">Perbarui Daftar</button></div><div id="wanote" class="muted" style="margin-top:8px">Nomor tujuan belum disimpan.</div>
+  </div>
+  <div class="card"><h3>Surat Terbaru — Siap Diberitahukan</h3><div class="wrap"><table class="at"><thead><tr><th>Tanggal</th><th>Nomor Surat</th><th>Pelapor</th><th>Barang / Surat</th><th>Notifikasi</th></tr></thead><tbody id="wabody"></tbody></table></div></div>
+  <div class="card"><h3>Pesan Ringkasan Harian</h3><div id="wasummary" class="muted"></div><button id="wasenddaily" type="button">Buka WhatsApp sesuai Pilihan</button></div>
+</div>
 <style id="ohmcss">
 #vohm .ohx-bar{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin-bottom:10px}
 #vohm .ohx-bar input,#vohm .ohx-bar select{width:auto;flex:1 1 180px;margin:0}
@@ -4149,30 +4206,31 @@ slRender();
   <div class="card">
     <div class="tm-head">
       <div>
-        <h3 style="margin:0">Buku Tamu</h3>
-        <div class="tm-sub">Tamu mengisi formulir dari HP lewat link ini. Data baru muncul otomatis di sini.</div>
+        <div class="tm-card-intro"><div class="tm-mark" aria-hidden="true">↗</div><div><h3 style="margin:0">Pengajuan Layanan Online</h3><div class="tm-sub">Warga mengisi laporan dari rumah. Petugas memverifikasi data, memproses surat, lalu memberi informasi saat surat siap diambil di SPKT.</div></div></div>
       </div>
       <button class="o" id="tm_reload" type="button">Muat ulang</button>
     </div>
     <div class="tm-link">
-      <input id="tm_link" readonly>
+      <input id="tm_link" readonly aria-label="Link formulir pengajuan online">
       <button class="o" id="tm_salin" type="button">Salin link</button>
-      <a class="o" id="tm_buka" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border:1px solid #b9c5e6;border-radius:6px;color:#1d3a8a;font-size:13px;font-weight:600">Buka formulir</a>
+      <a class="o" id="tm_buka" target="_blank" rel="noopener" style="text-decoration:none;padding:9px 14px;border:1px solid #b9c5e6;border-radius:8px;color:#1d3a8a;font-size:13px;font-weight:700">Buka formulir warga ↗</a>
     </div>
   </div>
 
   <div class="card">
     <div class="tm-head">
-      <h3 style="margin:0">Daftar Tamu</h3>
+      <h3 style="margin:0">Daftar Pengajuan</h3>
       <span id="tm_jumlah" class="tm-sub"></span>
     </div>
+    <div class="tm-stats" id="tm_stats" aria-label="Ringkasan status pengajuan"></div>
     <div class="tm-bar">
-      <input id="tm_q" type="search" placeholder="Cari nama, NIK, atau nomor antrian" autocomplete="off">
+      <input id="tm_q" type="search" placeholder="Cari nomor registrasi, nama, NIK, HP, atau dokumen" autocomplete="off">
       <select id="tm_status">
         <option value="">Semua status</option>
-        <option value="baru">Baru</option>
-        <option value="diproses">Diproses</option>
-        <option value="selesai">Selesai</option>
+        <option value="baru">Menunggu verifikasi</option>
+        <option value="diproses">Sedang diproses</option>
+        <option value="siap_diambil">Siap diambil</option>
+        <option value="selesai">Sudah diambil</option>
       </select>
       <input type="date" id="tm_tgl" title="Tanggal kunjungan">
       <button class="o" id="tm_semua" type="button">Semua tanggal</button>
@@ -4181,10 +4239,11 @@ slRender();
     <div class="tm-note" id="tm_note"></div>
     <div class="wrap" style="margin-top:8px">
       <table class="at">
-        <thead><tr><th>Antrian</th><th>Waktu</th><th>Tamu</th><th>Keperluan</th><th>Status</th><th>Aksi</th></tr></thead>
+        <thead><tr><th>Registrasi</th><th>Waktu</th><th>Pemohon</th><th>Keperluan</th><th>Status</th><th>Aksi</th></tr></thead>
         <tbody id="tm_body"></tbody>
       </table>
     </div>
+    <div id="tm_detail" aria-live="polite"></div>
   </div>
 </div>
 
@@ -4195,7 +4254,8 @@ slRender();
   var TM = [];                 // data tamu dari Spreadsheet
   var TM_KNOWN = {};           // id yang sudah pernah terlihat, untuk mendeteksi tamu baru
   var TM_BULAN = ["Januari", "Februari", "Maret", "April", "Mei", "Juni", "Juli", "Agustus", "September", "Oktober", "November", "Desember"];
-  var TM_STATUS = { baru: "Baru", diproses: "Diproses", selesai: "Selesai" };
+  var TM_STATUS = { baru: "Menunggu verifikasi", diproses: "Sedang diproses", siap_diambil: "Siap diambil", selesai: "Sudah diambil" };
+  var TM_OPEN_ID = "";
   var tmBusy = false, tmTimer = null, tmPernahMuat = false;
 
   function $t(id) { return document.getElementById(id); }
@@ -4228,9 +4288,17 @@ slRender();
     return TM.filter(function (r) { return (r.status || "baru") === "baru"; }).length;
   }
   function badge() {
-    var n = jumlahBaru();
+    var n = TM.filter(function (r) { return (r.status || "baru") === "baru"; }).length;
     $t("tamucnt").textContent = n;
     $t("tamucnt").style.display = n ? "" : "none";
+  }
+  function ringkasStatus() {
+    var counts = { baru: 0, diproses: 0, siap_diambil: 0, selesai: 0 };
+    TM.forEach(function (r) { var st = r.status || "baru"; if (counts.hasOwnProperty(st)) counts[st]++; });
+    $t("tm_stats").innerHTML = [
+      ["baru", "Menunggu verifikasi"], ["diproses", "Sedang diproses"],
+      ["siap_diambil", "Siap diambil"], ["selesai", "Sudah diambil"]
+    ].map(function (x) { return "<div class='tm-stat'><b>" + counts[x[0]] + "</b><span>" + x[1] + "</span></div>"; }).join("");
   }
 
   /* ---------- Muat dan sinkron ---------- */
@@ -4268,7 +4336,9 @@ slRender();
       if (st && s !== st) return false;
       if (tgl && r.tanggal !== tgl) return false;
       if (kata.length) {
-        var teks = [r.id, r.nama, r.nik, r.keperluan, r.tujuan].join(" ").toLowerCase();
+        var detailText = Array.isArray(r.detailKehilangan) ? r.detailKehilangan.map(function (x) { return [x.jenis, x.atasNama, x.nomor, x.keterangan].join(" "); }).join(" ") : "";
+        var fileText = Array.isArray(r.lampiran) ? r.lampiran.map(function (x) { return x.name; }).join(" ") : "";
+        var teks = [r.id, r.nama, r.nik, r.hp, r.keperluan, r.noReferensi, r.uraian, r.tempatHilang, r.barang, detailText, fileText].join(" ").toLowerCase();
         for (var i = 0; i < kata.length; i++) if (teks.indexOf(kata[i]) < 0) return false;
       }
       return true;
@@ -4280,31 +4350,42 @@ slRender();
   }
 
   function render() {
+    ringkasStatus();
     var hasil = filter();
-    $t("tm_jumlah").textContent = hasil.length + " dari " + TM.length + " tamu";
+    $t("tm_jumlah").textContent = hasil.length + " dari " + TM.length + " pengajuan";
     if (!hasil.length) {
-      $t("tm_body").innerHTML = "<tr><td colspan='6'>" + (TM.length ? "Tidak ada tamu yang cocok dengan filter." : "Belum ada tamu yang mengisi formulir.") + "</td></tr>";
+      $t("tm_body").innerHTML = "<tr><td colspan='6'>" + (TM.length ? "Tidak ada pengajuan yang cocok dengan filter." : "Belum ada warga yang mengirim pengajuan online.") + "</td></tr>";
+      $t("tm_detail").innerHTML = "";
       return;
     }
     $t("tm_body").innerHTML = hasil.map(function (r) {
       var s = r.status || "baru";
-      var tombol = "";
-      if (s === "baru") tombol += "<button data-a='proses' data-i='" + esc(r.id) + "' type='button'>Proses</button>";
-      if (s !== "selesai") tombol += "<button data-a='selesai' data-i='" + esc(r.id) + "' type='button'>Selesai</button>";
-      if (/^Lapor kehilangan/.test(r.keperluan || "") && s !== "selesai") tombol += "<button data-a='buat' data-i='" + esc(r.id) + "' type='button'>Buat SKTLK</button>";
-      tombol += "<button class='o' data-a='cetak' data-i='" + esc(r.id) + "' type='button'>Cetak</button>";
-      if (typeof canDel === "function" && canDel(r)) tombol += "<button class='o' data-a='hapus' data-i='" + esc(r.id) + "' type='button' style='color:#b3261e'>Hapus</button>";
+      var tombol = "<button data-a='detail' data-i='" + esc(r.id) + "' type='button'>Detail</button>";
+      if (s === "baru") tombol += "<button data-a='proses' data-i='" + esc(r.id) + "' type='button'>Verifikasi</button>";
+      if (s === "diproses") tombol += "<button data-a='siap' data-i='" + esc(r.id) + "' type='button'>Siap diambil</button>";
+      if (s === "siap_diambil") tombol += "<button data-a='selesai' data-i='" + esc(r.id) + "' type='button'>Sudah diambil</button>";
+      if (r.hp) tombol += "<button data-a='wa' data-i='" + esc(r.id) + "' type='button'>WhatsApp</button>";
+      if (/^Lapor kehilangan/.test(r.keperluan || "") && (s === "baru" || s === "diproses")) tombol += "<button data-a='buat' data-i='" + esc(r.id) + "' type='button'>Buat SKTLK</button>";
+      tombol += "<button data-a='cetak' data-i='" + esc(r.id) + "' type='button'>Cetak</button>";
+      if (typeof canDel === "function" && canDel(r)) tombol += "<button data-a='hapus' data-i='" + esc(r.id) + "' type='button' style='color:#b3261e'>Hapus</button>";
+      var lampiranCount = Array.isArray(r.lampiran) ? r.lampiran.length : 0;
+      var hilangShort = r.barang ? String(r.barang).split("\n")[0] : "";
       return "<tr class='" + (s === "baru" ? "tm-baru" : "") + "'>" +
-        "<td><b>" + esc(r.id) + "</b></td>" +
+        "<td><b>" + esc(r.id) + "</b>" + (lampiranCount ? "<br><span class='tm-nik'>" + lampiranCount + " lampiran</span>" : "") + "</td>" +
         "<td>" + esc(tglIndo(r.tanggal)) + "<br><span class='tm-nik'>" + esc(r.jam || "") + "</span></td>" +
         "<td><b>" + esc(r.nama) + "</b><br><span class='tm-nik'>NIK " + esc(maskNik(r.nik)) + "</span>" +
         (r.hp ? "<br><span class='tm-nik'>" + esc(r.hp) + "</span>" : "") + "</td>" +
-        "<td>" + esc(r.keperluan || "-") + (r.tujuan ? "<br><span class='tm-nik'>Ingin bertemu: " + esc(r.tujuan) + "</span>" : "") +
-        (r.barang ? "<br><span class='tm-nik'>Hilang: " + esc(String(r.barang).split("\n")[0]) + (String(r.barang).indexOf("\n") >= 0 ? " dst." : "") + "</span>" : "") + "</td>" +
+        "<td>" + esc(r.keperluan || "-") +
+        (r.noReferensi ? "<br><span class='tm-nik'>Ref: " + esc(r.noReferensi) + "</span>" : "") +
+        (hilangShort ? "<br><span class='tm-nik'>" + esc(hilangShort) + (String(r.barang).indexOf("\n") >= 0 ? " …" : "") + "</span>" : "") + "</td>" +
         "<td><span class='tm-st " + esc(s) + "'>" + esc(TM_STATUS[s] || s) + "</span></td>" +
         "<td class='tm-acts'>" + tombol + "</td>" +
         "</tr>";
     }).join("");
+    if (TM_OPEN_ID) {
+      var opened = cariTamu(TM_OPEN_ID);
+      $t("tm_detail").innerHTML = opened ? detailHtml(opened) : "";
+    }
   }
 
   function cariTamu(id) {
@@ -4312,14 +4393,70 @@ slRender();
     return null;
   }
 
+  function detailHtml(r) {
+    var docs = Array.isArray(r.detailKehilangan) ? r.detailKehilangan : [];
+    var files = Array.isArray(r.lampiran) ? r.lampiran : [];
+    var docsHtml = docs.length ? docs.map(function (d, i) {
+      return "<div class='tm-chip'><b>" + (i + 1) + ". " + esc(d.jenis || "Dokumen") + "</b> · " + esc(d.atasNama || "-") +
+        (d.nomor ? " · No. " + esc(d.nomor) : "") + (d.keterangan ? " · " + esc(d.keterangan) : "") + "</div>";
+    }).join("") : "<span class='tm-sub'>Tidak ada rincian dokumen terpisah.</span>";
+    var filesHtml = files.length ? files.map(function (f) {
+      var id = String(f.fileId || "").replace(/[^a-zA-Z0-9_-]/g, "");
+      var href = id ? "https://drive.google.com/file/d/" + encodeURIComponent(id) + "/view" : "#";
+      return "<span class='tm-chip'>📎 " + esc(f.name || "Lampiran") + " · " + (Math.max(1, Math.round((+f.size || 0) / 1024))) + " KB " +
+        (id ? "<a href='" + href + "' target='_blank' rel='noopener'>Buka berkas ↗</a>" : "") + "</span>";
+    }).join("") : "<span class='tm-sub'>Tidak ada lampiran.</span>";
+    var history = Array.isArray(r.statusLog) ? r.statusLog : [];
+    var historyHtml = history.length ? history.map(function (x) {
+      var dt = x.waktu ? new Date(x.waktu).toLocaleString("id-ID") : "";
+      return esc(TM_STATUS[x.status] || x.status || "") + (dt ? " · " + esc(dt) : "") + (x.oleh ? " · " + esc(x.oleh) : "");
+    }).join("\n") : "Riwayat status belum tersedia.";
+    return "<div class='tm-detail'><div class='tm-detail-head'><div><h4>Detail pengajuan " + esc(r.id) + "</h4><div class='tm-sub'>" + esc(r.nama || "-") + " · " + esc(TM_STATUS[r.status || "baru"] || "Baru") + "</div></div><button class='o' data-a='tutup-detail' type='button'>Tutup</button></div>" +
+      "<div class='tm-detail-grid'>" +
+      detailCell("Nama lengkap", r.nama) + detailCell("NIK", r.nik) + detailCell("Nomor HP / WhatsApp", r.hp) + detailCell("Jenis kelamin", r.jk) +
+      detailCell("Tempat, tanggal lahir", r.ttl) + detailCell("Pekerjaan", r.kerja) + detailCell("Alamat", r.alamat) + detailCell("Keperluan", r.keperluan) +
+      detailCell("Nomor referensi", r.noReferensi) + detailCell("Tanggal kehilangan", r.tglHilang) + detailCell("Tempat kehilangan", r.tempatHilang) +
+      detailCell("Uraian keperluan", r.uraian, true) + detailCell("Keterangan kehilangan", r.barang, true) +
+      "</div><div class='tm-docs'><h5>Rincian dokumen / barang</h5>" + docsHtml + "</div>" +
+      "<div class='tm-files'><h5>Berkas pendukung</h5>" + filesHtml + "<div class='tm-detail-hint'>Berkas disimpan pada folder privat. Tautan dapat dibuka hanya oleh akun yang memiliki izin pada folder Drive pengelola.</div></div>" +
+      "<div class='tm-process'><b>Riwayat status:</b><br>" + esc(historyHtml).replace(/\n/g, "<br>") + "</div></div>";
+  }
+  function detailCell(label, value, wide) {
+    return "<div class='tm-detail-item" + (wide ? " tm-detail-wide" : "") + "'><small>" + esc(label) + "</small><div>" + esc(value || "-") + "</div></div>";
+  }
+  function waNomor(v) {
+    var n = String(v || "").replace(/\D/g, "");
+    if (n.indexOf("0") === 0) n = "62" + n.slice(1);
+    return n;
+  }
+  function kirimWa(r) {
+    var no = waNomor(r.hp);
+    if (!no || no.length < 10) { note("Nomor WhatsApp pemohon belum tersedia atau tidak valid.", true); return; }
+    var status = r.status || "baru", text = "";
+    if (status === "siap_diambil") {
+      text = "Yth. Bapak/Ibu " + (r.nama || "Pemohon") + ", pengajuan layanan KSPKT Polsek Jatirogo dengan nomor registrasi " + r.id + " telah diverifikasi dan SIAP DIAMBIL. Silakan datang ke SPKT Polsek Jatirogo dengan membawa KTP asli, dokumen pendukung asli, dan nomor registrasi. Surat resmi diserahkan setelah verifikasi di loket. Terima kasih.";
+    } else if (status === "diproses") {
+      text = "Yth. Bapak/Ibu " + (r.nama || "Pemohon") + ", pengajuan layanan KSPKT Polsek Jatirogo nomor " + r.id + " sedang diproses. Mohon pastikan nomor ini tetap aktif. Petugas akan menghubungi kembali setelah ada perkembangan. Terima kasih.";
+    } else if (status === "selesai") {
+      text = "Yth. Bapak/Ibu " + (r.nama || "Pemohon") + ", pengajuan layanan KSPKT Polsek Jatirogo nomor " + r.id + " telah ditandai selesai / sudah diambil. Terima kasih.";
+    } else {
+      text = "Yth. Bapak/Ibu " + (r.nama || "Pemohon") + ", pengajuan layanan KSPKT Polsek Jatirogo nomor " + r.id + " telah kami terima dan menunggu verifikasi petugas. Mohon simpan nomor registrasi ini. Terima kasih.";
+    }
+    var url = "https://wa.me/" + no + "?text=" + encodeURIComponent(text);
+    window.open(url, "_blank", "noopener");
+  }
+
   /* ---------- Aksi ---------- */
   function ubahStatus(r, status) {
     note("Menyimpan status...");
     api({ action: "tamuStatus", id: r.id, status: status, oleh: who() }).then(function () {
       r.status = status;
+      r.statusDiubah = Date.now();
+      if (!Array.isArray(r.statusLog)) r.statusLog = [];
+      r.statusLog.push({ status: status, waktu: r.statusDiubah, oleh: who() });
       badge();
       render();
-      note(r.id + " ditandai " + (TM_STATUS[status] || status).toLowerCase() + ".");
+      note(r.id + " ditandai " + (TM_STATUS[status] || status).toLowerCase() + (status === "siap_diambil" ? ". Klik WhatsApp untuk memberi tahu pemohon." : "."));
     }, function (x) {
       note("Gagal menyimpan status: " + pesan(x), true);
     });
@@ -4328,6 +4465,7 @@ slRender();
   function hapus(r) {
     if (!confirm("Hapus data tamu " + r.id + " (" + r.nama + ")?\nData ini tidak bisa dikembalikan.")) return;
     TM = TM.filter(function (x) { return x.id !== r.id; });
+    if (TM_OPEN_ID === r.id) TM_OPEN_ID = "";
     badge(); render();
     api({ action: "tamuDelete", id: r.id }).then(function () {
       note("Data tamu dihapus.");
@@ -4361,8 +4499,11 @@ slRender();
       "<tr><td>Alamat</td><td>" + esc(r.alamat || "-") + "</td></tr>" +
       "<tr><td>Nomor HP</td><td>" + esc(r.hp || "-") + "</td></tr>" +
       "<tr><td>Keperluan</td><td>" + esc(r.keperluan || "-") + "</td></tr>" +
-      "<tr><td>Ingin bertemu / unit</td><td>" + esc(r.tujuan || "-") + "</td></tr>" +
-      "<tr><td>Keterangan</td><td>" + esc(r.keterangan || "-") + "</td></tr>" +
+      "<tr><td>Nomor referensi</td><td>" + esc(r.noReferensi || "-") + "</td></tr>" +
+      "<tr><td>Uraian keperluan</td><td>" + esc(r.uraian || "-") + "</td></tr>" +
+      "<tr><td>Data kehilangan</td><td>" + esc(r.barang || "-") + "</td></tr>" +
+      "<tr><td>Tanggal / tempat hilang</td><td>" + esc(r.tglHilang || "-") + " / " + esc(r.tempatHilang || "-") + "</td></tr>" +
+      "<tr><td>Lampiran</td><td>" + esc((Array.isArray(r.lampiran) ? r.lampiran.map(function (x) { return x.name; }).join(", ") : "") || "Tidak ada") + "</td></tr>" +
       "</table>" +
       "<div class='ttd'>Petugas,<br><br><br><br>(..............................)</div>");
   }
@@ -4373,15 +4514,15 @@ slRender();
       var x = (a.tanggal || "") + (a.jam || ""), y = (b.tanggal || "") + (b.jam || "");
       return x < y ? -1 : x > y ? 1 : 0;
     });
-    if (!daftar.length) { note("Tidak ada data untuk dicetak.", true); return; }
-    var judul = "Buku Tamu " + (tgl ? tglIndo(tgl) : "Semua Tanggal");
+    if (!daftar.length) { note("Tidak ada pengajuan untuk dicetak.", true); return; }
+    var judul = "Pengajuan Layanan Online " + (tgl ? tglIndo(tgl) : "Semua Tanggal");
     var baris = daftar.map(function (r, i) {
       return "<tr><td>" + (i + 1) + "</td><td>" + esc(r.id) + "</td><td>" + esc(r.jam || "") + "</td>" +
         "<td>" + esc(r.nama) + "<br><small>NIK " + esc(maskNik(r.nik)) + "</small></td>" +
         "<td>" + esc(r.alamat || "") + "</td><td>" + esc(r.keperluan || "") + "</td><td></td></tr>";
     }).join("");
     bukaCetak(judul,
-      "<h2>BUKU TAMU</h2><p class='sub'>POLSEK JATIROGO &middot; " + esc(judul) + "</p>" +
+      "<h2>DAFTAR PENGAJUAN LAYANAN ONLINE</h2><p class='sub'>POLSEK JATIROGO &middot; " + esc(judul) + "</p>" +
       "<table><thead><tr><th>No</th><th>Antrian</th><th>Jam</th><th>Nama</th><th>Alamat</th><th>Keperluan</th><th>Tanda tangan</th></tr></thead><tbody>" +
       baris + "</tbody></table>" +
       "<div class='ttd'>Petugas,<br><br><br><br>(..............................)</div>");
@@ -4416,7 +4557,7 @@ slRender();
       dsn: r.dsn || pecah.dsn, desa: r.desa || pecah.desa,
       rt: r.rt || pecah.rt, rw: r.rw || pecah.rw,
       kec: r.kec || pecah.kec, kab: r.kab || pecah.kab,
-      barang: r.barang, thilang: r.tglHilang, tempat: r.tempatHilang
+      barang: r.barang || (Array.isArray(r.detailKehilangan) ? r.detailKehilangan.map(function (x) { return [x.jenis, "atas nama " + x.atasNama, x.nomor, x.keterangan].filter(Boolean).join(" — "); }).join("\n") : ""), thilang: r.tglHilang, tempat: r.tempatHilang
     };
     Object.keys(isi).forEach(function (k) {
       var f = document.getElementById(k);
@@ -4443,18 +4584,24 @@ slRender();
   }
 
   /* ---------- Event ---------- */
-  $t("tm_body").addEventListener("click", function (ev) {
+  function handleTamuAction(ev) {
     var b = ev.target.closest && ev.target.closest("[data-a]");
     if (!b) return;
+    var a = b.getAttribute("data-a");
+    if (a === "tutup-detail") { TM_OPEN_ID = ""; $t("tm_detail").innerHTML = ""; return; }
     var r = cariTamu(b.getAttribute("data-i"));
     if (!r) return;
-    var a = b.getAttribute("data-a");
-    if (a === "proses") ubahStatus(r, "diproses");
+    if (a === "detail") { TM_OPEN_ID = r.id; render(); }
+    else if (a === "proses") ubahStatus(r, "diproses");
+    else if (a === "siap") ubahStatus(r, "siap_diambil");
     else if (a === "selesai") ubahStatus(r, "selesai");
+    else if (a === "wa") kirimWa(r);
     else if (a === "cetak") cetakSlip(r);
     else if (a === "buat") bukaBuatSktlk(r);
     else if (a === "hapus") hapus(r);
-  });
+  }
+  $t("tm_body").addEventListener("click", handleTamuAction);
+  $t("tm_detail").addEventListener("click", handleTamuAction);
   $t("tm_q").addEventListener("input", render);
   $t("tm_status").addEventListener("change", render);
   $t("tm_tgl").addEventListener("change", render);
@@ -4472,12 +4619,12 @@ slRender();
   var ICON = '<path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75"/>';
   $t("qa").insertAdjacentHTML("beforeend",
     '<div role="button" tabindex="0" data-go="tamu"><svg class="ni" viewBox="0 0 24 24" aria-hidden="true">' + ICON +
-    '</svg><b>Buku Tamu</b><span>Tamu baru dari formulir online</span></div>');
+    '</svg><b>Pengajuan Online</b><span>Laporan warga dari rumah</span></div>');
 
   var tb = document.createElement("button");
   tb.id = "ttamu";
   tb.type = "button";
-  tb.innerHTML = '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">' + ICON + '</svg>Buku Tamu <span class="badge" id="tamucnt" style="display:none">0</span>';
+  tb.innerHTML = '<svg class="ni" viewBox="0 0 24 24" aria-hidden="true">' + ICON + '</svg>Pengajuan Online <span class="badge" id="tamucnt" style="display:none">0</span>';
   $t("tuser").parentNode.insertBefore(tb, $t("tuser"));
   tb.onclick = function () { show("tamu"); };
 
@@ -4741,6 +4888,103 @@ body.locked #maintModal.mtm.show{display:flex!important}
   setInterval(function () { if (!document.hidden) load(); }, 60000);
   document.addEventListener("visibilitychange", function () { if (!document.hidden) load(); });
   window.addEventListener("online", load);
+})();
+</script>
+
+
+<style id="kspkt-extra-features">
+.feature-head{display:flex;justify-content:space-between;gap:16px;align-items:center;flex-wrap:wrap}.feature-head h2{margin:0 0 5px}.muted{font-size:12px;color:#68758d;line-height:1.55}.feature-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px 14px}.feature-form .w2{grid-column:1/-1}.feature-actions{display:flex;gap:8px;flex-wrap:wrap;margin-top:12px}.feature-actions button{margin:0}.feature-bars{height:210px;display:flex;align-items:flex-end;gap:7px;padding:12px 4px 0;border-bottom:1px solid #d9e1f0;overflow-x:auto}.feature-bars .fbar{min-width:24px;flex:1;max-width:54px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;height:100%;gap:4px}.feature-bars .fbar b{font-size:11px;color:#20345f}.feature-bars .fbar i{display:block;width:100%;min-height:2px;background:linear-gradient(180deg,#2e62c8,#102754);border-radius:6px 6px 0 0}.feature-bars .fbar span{font-size:10px;color:#6b7488}.feature-meter{display:grid;grid-template-columns:minmax(90px,1fr) 2fr 36px;gap:8px;align-items:center;margin:9px 0;font-size:12px}.feature-meter .track{height:9px;background:#e9eef8;border-radius:99px;overflow:hidden}.feature-meter .track i{height:100%;display:block;background:#2553ac;border-radius:99px}.feature-stat{padding:15px;border:1px solid #e0e7f3;border-radius:12px;background:#fbfcff}.feature-stat b{display:block;font-size:25px;color:#142b58}.feature-stat span{font-size:12px;color:#64728a}.feature-actions+.rrow{gap:12px}.feature-head select{min-width:110px}.wa-btn{white-space:nowrap;background:#147b46!important;color:white!important;border-color:#147b46!important}.wa-empty{padding:16px;color:#718096;text-align:center}.at td button{margin:2px 3px 2px 0}.tabs button#tstat,#tpiket,#twa{border-color:#324b7a}@media(max-width:700px){.feature-form{grid-template-columns:1fr}.feature-form .w2{grid-column:auto}.feature-head{align-items:flex-start}.feature-stat b{font-size:21px}}
+</style>
+<script id="kspkt-extra-features-js">
+(function(){
+  'use strict';
+  var $x=function(id){return document.getElementById(id)};
+  var oldShow=window.show;
+  var newViews=['stat','piket','wa'];
+  window.show=function(v){
+    var r=oldShow.apply(this,arguments);
+    newViews.forEach(function(k){var el=$x('v'+k);if(el)el.style.display=(v===k?'':'none');var b=$x('t'+k);if(b)b.className=v===k?'on':'';});
+    if(v==='stat')renderStats();
+    if(v==='piket'){renderPiket();syncPiket();}
+    if(v==='wa')renderWA();
+    return r;
+  };
+  ['stat','piket','wa'].forEach(function(k){var b=$x('t'+k);if(b)b.onclick=function(){window.show(k)}});
+
+  // Statistik lanjutan berbasis arsip yang sudah tersedia.
+  function safeText(s){return String(s==null?'':s)}
+  function makeMeter(obj){var keys=Object.keys(obj||{}).sort(function(a,b){return obj[b]-obj[a]}).slice(0,10),mx=keys.length?obj[keys[0]]:1;if(!keys.length)return '<div class="wa-empty">Belum ada data.</div>';return keys.map(function(k){return '<div class="feature-meter"><span>'+e(k)+'</span><div class="track"><i style="width:'+Math.max(2,Math.round(obj[k]/mx*100))+'%"></i></div><b>'+obj[k]+'</b></div>'}).join('')}
+  function renderStats(){
+    var sel=$x('styear'),now=new Date(),years={};years[now.getFullYear()]=1;
+    DB.forEach(function(r){years[rdate(r).y]=1});var keys=Object.keys(years).sort();var prior=sel.value;
+    if(sel.options.length!==keys.length||keys.some(function(y,i){return !sel.options[i]||sel.options[i].value!==y})){sel.innerHTML=keys.map(function(y){return '<option value="'+y+'">'+y+'</option>'}).join('')}
+    sel.value=keys.indexOf(prior)>=0?prior:String(now.getFullYear());var y=+sel.value;
+    var months=[0,0,0,0,0,0,0,0,0,0,0,0],kinds={},officers={},print=0,pdf=0;
+    DB.forEach(function(r){var d=rdate(r);if(d.y!==y)return;months[d.mo]++;if(r.cetak)print++;if(r.pdf)pdf++;(r.barang||'').split('\n').forEach(function(line){if(line.trim()){var k=kindOf(line);kinds[k]=(kinds[k]||0)+1}});var name=String((r.d&&r.d.petugas)||r.petugas||r.oleh||'Belum tercatat').trim();officers[name]=(officers[name]||0)+1;});
+    var total=months.reduce(function(a,b){return a+b},0),pending=total-print;
+    $x('stcards').innerHTML=[['Total Surat',total],['Sudah Dicetak',print],['Sudah PDF',pdf],['Belum Dicetak',pending]].map(function(a){return '<div class="feature-stat"><b>'+a[1]+'</b><span>'+a[0]+'</span></div>'}).join('');
+    var mx=Math.max.apply(null,months.concat([1]));
+    $x('stmonth').innerHTML=months.map(function(v,i){return '<div class="fbar"><b>'+v+'</b><i style="height:'+Math.max(v?3:1,Math.round(v/mx*150))+'px"></i><span>'+BLNF[i].slice(0,3)+'</span></div>'}).join('');
+    $x('stkind').innerHTML=makeMeter(kinds);$x('stofficer').innerHTML=makeMeter(officers);
+    var pct=total?Math.round(print/total*100):0,pp=total?Math.round(pdf/total*100):0;
+    $x('ststatus').innerHTML='<div class="feature-meter"><span>Dicetak</span><div class="track"><i style="width:'+pct+'%"></i></div><b>'+pct+'%</b></div><div class="feature-meter"><span>PDF</span><div class="track"><i style="width:'+pp+'%"></i></div><b>'+pp+'%</b></div><p class="muted">Persentase dihitung dari '+total+' surat pada tahun '+y+'.</p>';
+    $x('stnote').textContent='Sumber data: '+DB.length+' arsip surat. Tahun yang ditampilkan: '+y+'.';
+  }
+  $x('styear').addEventListener('change',renderStats);$x('strefresh').onclick=renderStats;
+  $x('stcsv').onclick=function(){var y=+$x('styear').value||new Date().getFullYear(),rows=[['Bulan','Jumlah Surat']];BLNF.forEach(function(m,i){var c=DB.filter(function(r){var d=rdate(r);return d.y===y&&d.mo===i}).length;rows.push([m,c])});var csv='\ufeff'+rows.map(function(r){return r.map(function(v){return '"'+String(v).replace(/"/g,'""')+'"'}).join(',')}).join('\n');dlBlob('Statistik_KSPKT_Jatirogo_'+y+'.csv',new Blob([csv],{type:'text/csv;charset=utf-8'}));};
+
+  // Filter arsip tambahan: tanggal, kategori dan petugas.
+  var baseRefresh=refreshArsip;
+  refreshArsip=function(){
+    if(!$x('aqfrom'))return baseRefresh();
+    var q=($x('q').value||'').toLowerCase().trim(),from=$x('aqfrom').value,to=$x('aqto').value,kind=$x('aqkind').value.toLowerCase(),off=$x('aqofficer').value.toLowerCase(),h='';
+    var names={};DB.forEach(function(r){var n=String((r.d&&r.d.petugas)||r.petugas||r.oleh||'').trim();if(n)names[n]=1});
+    var os=$x('aqofficer'),old=os.value;os.innerHTML='<option value="">Semua petugas</option>'+Object.keys(names).sort().map(function(n){return '<option value="'+e(n.toLowerCase())+'">'+e(n)+'</option>'}).join('');os.value=old;
+    DB.slice().sort(function(a,b){return b.saved-a.saved}).forEach(function(r){
+      var d=r.d||{},date=String(r.waktu||'').slice(0,10),officer=String(d.petugas||r.petugas||r.oleh||''),hay=[r.no,r.nama,r.nik,d.nik,r.barang,officer,r.oleh].join(' ').toLowerCase();
+      var first=(r.barang||'').split('\n').filter(function(x){return x.trim()})[0]||'';var k=kindOf(first).toLowerCase();
+      if(q&&hay.indexOf(q)<0)return;if(from&&(!date||date<from))return;if(to&&(!date||date>to))return;if(kind&&k!==kind)return;if(off&&officer.toLowerCase()!==off)return;
+      h+='<tr><td>'+e(r.no)+'</td><td>'+e((r.waktu||'').replace('T',' '))+'</td><td>'+e(r.nama)+(r.nikcek?' <span class="pill g">NIK dicek</span>':'')+'</td><td>'+e(first.slice(0,70))+'</td><td>'+e(r.oleh||'-')+'</td><td>'+(r.cetak?'<span class="pill g">Sudah</span>':'<span class="pill r">Belum</span>')+'</td><td>'+(r.pdf?'<span class="pill g">Sudah</span>':'<span class="pill r">Belum</span>')+'</td><td><button data-a="buka" data-i="'+e(r.id)+'">Buka</button><button class="o" data-a="cetak" data-i="'+e(r.id)+'">Cetak</button><button class="o" data-a="pdf" data-i="'+e(r.id)+'">PDF</button><button class="o" data-a="hapus" data-i="'+e(r.id)+'">Hapus</button>'+drv(r)+'</td></tr>';
+    });$x('cnt').textContent=DB.length;$x('ab').innerHTML=h||'<tr><td colspan="8">Tidak ada arsip yang cocok dengan filter.</td></tr>';
+  };
+  ['aqfrom','aqto','aqkind','aqofficer'].forEach(function(id){$x(id).addEventListener('change',refreshArsip)});
+  $x('aqreset').onclick=function(){$x('q').value='';$x('aqfrom').value='';$x('aqto').value='';$x('aqkind').value='';$x('aqofficer').value='';refreshArsip()};
+  $x('q').removeEventListener('input',baseRefresh);$x('q').addEventListener('input',refreshArsip);
+
+  // Jadwal piket. Cache lokal selalu tersedia; sinkronisasi server memakai koleksi baru di Code.gs.
+  var PKKEY='stpl_piket_v1',PK=[],PKEDIT=null;
+  function pkLoad(){try{PK=JSON.parse(localStorage.getItem(PKKEY)||'[]');if(!Array.isArray(PK))PK=[]}catch(err){PK=[]}}
+  function pkStore(){try{localStorage.setItem(PKKEY,JSON.stringify(PK));return true}catch(err){alert('Jadwal tidak dapat disimpan. Penyimpanan browser penuh.');return false}}
+  function pkReset(){PKEDIT=null;$x('pkdate').value=localDay();$x('pkshift').value='Pagi';$x('pkpetugas').value='';$x('pknrp').value='';$x('pkcatatan').value='';$x('pksave').textContent='Simpan Jadwal'}
+  function pkDateLabel(v){if(!v)return '-';var d=new Date(v+'T00:00:00');return d.toLocaleDateString('id-ID',{weekday:'long'})}
+  function renderPiket(){
+    var m=$x('pkmonth').value;if(!m){m=localDay().slice(0,7);$x('pkmonth').value=m}
+    var q=($x('pkq').value||'').toLowerCase(),list=PK.slice().sort(function(a,b){return (a.tanggal+a.shift).localeCompare(b.tanggal+b.shift)}).filter(function(r){return !r.deleted&&(!m||r.tanggal.slice(0,7)===m)&&(!q||(r.petugas+' '+r.shift+' '+r.nrp+' '+r.catatan).toLowerCase().indexOf(q)>=0)});
+    $x('pkbody').innerHTML=list.length?list.map(function(r){return '<tr><td>'+e(r.tanggal)+'</td><td>'+e(pkDateLabel(r.tanggal))+'</td><td>'+e(r.shift)+'</td><td>'+e(r.petugas)+'</td><td>'+e(r.nrp||'-')+'</td><td>'+e(r.catatan||'-')+'</td><td><button data-pk="edit" data-id="'+e(r.id)+'">Edit</button><button class="o" data-pk="del" data-id="'+e(r.id)+'">Hapus</button></td></tr>'}).join(''):'<tr><td colspan="7">Belum ada jadwal pada periode ini.</td></tr>';
+  }
+  function savePiketServer(rec){if(!cfg().url||!navigator.onLine)return Promise.resolve(false);return api({action:'piketSave',record:rec}).then(function(){return true}).catch(function(){return false})}
+  function syncPiket(){if(!cfg().url||!navigator.onLine){$x('piketSync').textContent='Lokal';return Promise.resolve()}$x('piketSync').textContent='Sinkron...';var c=cfg(),url=c.url+(c.url.indexOf('?')<0?'?':'&')+'action=piketlist&token='+encodeURIComponent(c.token);return fetch(url).then(function(r){return r.json()}).then(function(j){if(j.error)throw new Error(j.error);var map={},remote={};PK.forEach(function(r){map[r.id]=r});(j.piket||[]).forEach(function(r){remote[r.id]=r;var old=map[r.id];if(!old||(+r.updated||0)>(+old.updated||0))map[r.id]=r});var localToPush=PK.filter(function(r){return !remote[r.id]||(+r.updated||0)>(+remote[r.id].updated||0)});PK=Object.keys(map).map(function(k){return map[k]});pkStore();return Promise.all(localToPush.map(savePiketServer))}).then(function(){renderPiket();$x('piketSync').textContent='Tersinkron'}).catch(function(){ $x('piketSync').textContent='Lokal / gagal sinkron';$x('pknote').textContent='Jadwal tetap tersimpan di perangkat ini. Periksa pembaruan Code.gs dan koneksi database untuk sinkronisasi.'})}
+  pkLoad();
+  $x('pksave').onclick=function(){var date=$x('pkdate').value,pet=$x('pkpetugas').value.trim();if(!date||!pet){alert('Tanggal dan nama petugas wajib diisi.');return}var rec={id:PKEDIT||('pk'+Date.now()),tanggal:date,shift:$x('pkshift').value,petugas:pet,nrp:$x('pknrp').value.trim(),catatan:$x('pkcatatan').value.trim(),updated:Date.now(),oleh:who()};var i=PK.findIndex(function(x){return x.id===rec.id});if(i>=0)PK[i]=rec;else PK.push(rec);if(!pkStore())return;renderPiket();savePiketServer(rec).then(function(ok){$x('piketSync').textContent=ok?'Tersinkron':'Lokal';$x('pknote').textContent=ok?'Jadwal sudah disimpan ke database.':'Jadwal tersimpan di browser. Untuk sinkron antar komputer, perbarui Code.gs terlebih dahulu.'});pkReset()};
+  $x('pkcancel').onclick=pkReset;$x('pkmonth').onchange=renderPiket;$x('pkq').oninput=renderPiket;
+  $x('pkbody').onclick=function(ev){var b=ev.target.closest('button[data-pk]');if(!b)return;var id=b.getAttribute('data-id'),a=b.getAttribute('data-pk'),r=PK.find(function(x){return x.id===id});if(!r)return;if(a==='edit'){PKEDIT=id;$x('pkdate').value=r.tanggal;$x('pkshift').value=r.shift;$x('pkpetugas').value=r.petugas;$x('pknrp').value=r.nrp||'';$x('pkcatatan').value=r.catatan||'';$x('pksave').textContent='Perbarui Jadwal';window.scrollTo(0,0)}else if(a==='del'&&confirm('Hapus jadwal '+r.tanggal+' — '+r.petugas+'?')){r.deleted=true;r.updated=Date.now();pkStore();renderPiket();savePiketServer(r).then(function(ok){$x('piketSync').textContent=ok?'Tersinkron':'Lokal'})}};
+  $x('pksync').onclick=syncPiket;$x('pkprint').onclick=function(){var w=window.open('','_blank');if(!w){alert('Izinkan pop-up untuk mencetak jadwal.');return}w.document.write('<!doctype html><html><head><title>Jadwal Piket KSPKT</title><style>body{font:12px Arial;padding:20px}h2{text-align:center}table{border-collapse:collapse;width:100%}th,td{border:1px solid #555;padding:7px;text-align:left}</style></head><body><h2>JADWAL PIKET PETUGAS<br>POLSEK JATIROGO</h2><table><tr><th>Tanggal</th><th>Hari</th><th>Shift</th><th>Petugas</th><th>NRP</th><th>Keterangan</th></tr>'+PK.filter(function(r){return !r.deleted}).slice().sort(function(a,b){return a.tanggal.localeCompare(b.tanggal)}).map(function(r){return '<tr><td>'+e(r.tanggal)+'</td><td>'+e(pkDateLabel(r.tanggal))+'</td><td>'+e(r.shift)+'</td><td>'+e(r.petugas)+'</td><td>'+e(r.nrp||'-')+'</td><td>'+e(r.catatan||'-')+'</td></tr>'}).join('')+'</table><script>window.print()<\/script></body></html>');w.document.close()};
+  pkReset();
+
+  // WhatsApp click-to-chat: pesan disusun otomatis, pengiriman tetap dikonfirmasi petugas di WA.
+  function waNumber(){return ($x('wanumber').value||'').replace(/\D/g,'')}
+  function waOpen(message){var n=waNumber();if(!n){alert('Isi dan simpan nomor WhatsApp tujuan terlebih dahulu.');$x('wanumber').focus();return}if(n.charAt(0)==='0')n='62'+n.slice(1);var u='https://wa.me/'+n+'?text='+encodeURIComponent(message);window.open(u,'_blank','noopener,noreferrer')}
+  function latestRecords(){return DB.slice().sort(function(a,b){return b.saved-a.saved}).slice(0,15)}
+  function renderWA(){var saved=localStorage.getItem('stpl_wa_target')||'';if(!$x('wanumber').value)$x('wanumber').value=saved;$x('wanote').textContent=saved?'Nomor tujuan tersimpan. Pastikan nomor benar sebelum mengirim.':'Masukkan nomor WhatsApp tujuan dengan kode negara, contoh 62812xxxxxxxx.';var rows=latestRecords();$x('wabody').innerHTML=rows.length?rows.map(function(r){var msg='Pemberitahuan KSPKT Polsek Jatirogo%0A';return '<tr><td>'+e((r.waktu||'').replace('T',' '))+'</td><td>'+e(r.no)+'</td><td>'+e(r.nama)+'</td><td>'+e((r.barang||'').split('\n')[0])+'</td><td><button class="wa-btn" data-waid="'+e(r.id)+'">Kirim WA</button></td></tr>'}).join(''):'<tr><td colspan="5" class="wa-empty">Belum ada arsip surat.</td></tr>';
+    var today=localDay(),todayRows=DB.filter(function(r){return String(r.waktu||'').slice(0,10)===today});$x('wasummary').textContent='Hari ini tercatat '+todayRows.length+' surat. Ringkasan mencakup jumlah layanan, tanpa menampilkan NIK atau data pribadi pelapor.';
+  }
+  $x('wasave').onclick=function(){var n=waNumber();if(!n||n.length<9){alert('Masukkan nomor WhatsApp yang valid, termasuk kode negara.');return}$x('wanumber').value=n;localStorage.setItem('stpl_wa_target',n);$x('wanote').textContent='Nomor tujuan berhasil disimpan pada perangkat ini.'};
+  $x('warefresh').onclick=renderWA;$x('wabody').onclick=function(ev){var b=ev.target.closest('button[data-waid]');if(!b)return;var r=DB.find(function(x){return x.id===b.getAttribute('data-waid')});if(!r)return;var message='PEMBERITAHUAN PELAYANAN KSPKT POLSEK JATIROGO\n\nTelah diterbitkan surat laporan kehilangan.\nNomor: '+(r.no||'-')+'\nTanggal: '+(r.waktu||'-').replace('T',' ')+'\nPelapor: '+(r.nama||'-')+'\nBarang/surat: '+((r.barang||'-').split('\n')[0])+'\n\nInformasi ini disampaikan untuk pemantauan administrasi. Data identitas sensitif tidak dicantumkan.';waOpen(message)};
+  function localDay(){var d=new Date();return d.getFullYear()+'-'+String(d.getMonth()+1).padStart(2,'0')+'-'+String(d.getDate()).padStart(2,'0')}
+  $x('wasenddaily').onclick=function(){var d=new Date(),day=localDay(),list=DB.filter(function(r){return String(r.waktu||'').slice(0,10)===day}),mode=$x('watemplate').value,message='';if(mode==='jadwal'){var ps=PK.filter(function(r){return !r.deleted&&r.tanggal===day});message='JADWAL PIKET KSPKT POLSEK JATIROGO\nTanggal: '+d.toLocaleDateString('id-ID')+'\n'+(ps.length?ps.map(function(r){return r.shift+': '+r.petugas+(r.catatan?' ('+r.catatan+')':'')}).join('\n'):'Belum ada jadwal piket yang dicatat untuk hari ini.')+'\n\nPesan dari aplikasi administrasi KSPKT.'}else if(mode==='baru'){var r=latestRecords()[0];message=r?'PEMBERITAHUAN SURAT TERBARU KSPKT POLSEK JATIROGO\nNomor: '+(r.no||'-')+'\nTanggal: '+(r.waktu||'-').replace('T',' ')+'\nPelapor: '+(r.nama||'-')+'\nBarang/surat: '+((r.barang||'-').split('\n')[0])+'\n\nData identitas sensitif tidak dicantumkan.':'Belum ada arsip surat untuk diberitahukan.'}else{message='RINGKASAN PELAYANAN KSPKT POLSEK JATIROGO\nTanggal: '+d.toLocaleDateString('id-ID')+'\nJumlah surat hari ini: '+list.length+'\n\nPesan ini dibuat dari aplikasi administrasi KSPKT.'}waOpen(message)};
+  // Perbarui halaman fitur setelah arsip disimpan/dimuat.
+  var origRefreshDash=refreshDash;refreshDash=function(){origRefreshDash();if($x('vstat').style.display!=='none')renderStats();if($x('vwa').style.display!=='none')renderWA()};
+  window.addEventListener('storage',function(ev){if(ev.key===PKKEY){pkLoad();renderPiket()}});
 })();
 </script>
 
